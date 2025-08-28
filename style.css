@@ -11,6 +11,9 @@
 body{
   font-family: 'Domine', serif;
   background-color: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Asegura que ocupe toda la altura de la pantalla */
 }
 /*aqui damos estilos al header, que contiene la navegacion, en este caso pusimos la navegacion fija y su color es negro, tambien se le dio una capa mas adelante con el z index y se pego a la parte superior de la pagina*/
 header{
@@ -19,33 +22,55 @@ header{
   z-index: 1;
   top: 0;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 0;
+}
+.navegacion_logo{
+  display: flex;  /* Utilizamos flex para distribuir los items */
+  justify-content: center;  /* Centramos horizontalmente */
+  margin-bottom: 10px;
 }
 /*aqui le damos estilo al bloque de navegacion dandole un espacio interno abajo */
 .navegacion{
+  display: flex;   /*Utilizamos flex para distribuir los items */
+  justify-content: center;     /*Centramos horizontalmente */
+  align-items: center;         /*Centramos verticalmente */
+  gap: 2rem; /* Espacio uniforme entre elementos */
+  flex-wrap: wrap; /* Permite que se ajusten en pantallas pequeñas */
   padding-bottom: 10px;
 }
 /* aqui le damos estilo a la imagen del logo en el footer, agregando un ancho y alto especifico y dandole un dispplay para que este sea el unico en linea tambien lo centramos con margenes*/
 .navegacion__img{
   width: 240px;
   height: 60px;
-  display: block;
-  margin: 5px auto;
 }
 /* aqui le damos estilo a los elementos de la navegacion, como son links le quitamos el subrayado y le damos un color blanco, tambien los separamos hacia la izquierda*/
 .navegacion__item{
   text-decoration: none;
   color: white;
-  margin-left: 17%;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+.navegacion__item:hover{
+  background-color: rgb(148, 120, 69);
+  transition: background-color 0.3s ease;
 }
 /* este es un modificador del elemento de navegacion, que se utiliza para que el primer elemento tenga un margen diferente */
 .navegacion__item--primary{
-  margin-left: 10%;
+  font-weight: bold;
 }
 /* aqui centramos el contenedor principal, para que este tenga un maximo ancho y su contenido este centrado */
 .container-box{
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
+  margin-top: 100px; /* Espacio para el header fijo */
+  flex: 1; /* Hace que el main ocupe el espacio disponible */
+  display: flex;
+  flex-direction: column;
 }
 /* este es el bloque de presentacion, que contiene la imagen de fondo y su alineacion, como que esta va a contener nuestro ancho dado anteriormente en el contenedor principal, tambien le damos una posicion relativa para que contenga los demas elementos que seran absolute*/
 .presentacion{
@@ -54,18 +79,23 @@ background-size: contain;
 height: 500px;
 background-position: center;
 position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
 }
 /* este es el elemento de la presentacion el cual incluye la informacion y le damos nuestro absolute para mover su contennido, dentro del eleemnto que definimos como relative y que esto este centrado*/
 .presentacion__info{
-  position: absolute;
-  top: 50%;
   text-align: center;
+  background-color: rgba(0,0,0,0.3);  /*Mejora legibilidad */
+  padding: 2rem;
+  border-radius: 10px;
 }
 /* este es el titulo de la presentacion, que le damos un tamaño de fuente grande y un margen para que este centrado, ademas le damos un modificador para que tenga un filtro de sombra y lo ponemos en mayuscula*/
 .presentacion__titulo{
   font-size: 3rem;
-  margin: 30px;
+  margin-bottom: 20px;
   text-transform: uppercase;
+  color: white;
 }
 .presentacion__titulo--primary{
   filter: drop-shadow(1px 1px 2px rgba(255, 255, 255, 0.719));
@@ -74,46 +104,65 @@ position: relative;
 .presentacion__texto{
   font-size: 1.2rem;
   margin-bottom: 20px;
-  color: rgb(253, 253, 253);
+  color: rgb(255, 255, 255);
 }
 /* aqui estara el boton de la presentacion, que le damos un fondo transparente, un color de texto y un borde para luego con un modificador cambiar su estilo y darle un fondo*/
 .presentacion__boton{
   background-color: transparent;
-  color: rgb(29, 28, 28);
+  color: rgb(255, 255, 255);
   border: rgb(148, 120, 69) 2px solid;
-  padding: 10px;
+  padding: 12px 24px;
   font-size: 1rem;
   font-weight: bold;
-  transition: 1s;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s;
 }
 
 .presentacion__boton:hover{
   background-color: rgb(148, 120, 69);
   color: white;
-  transition: 1s;
+}
+/*sección de productos - grid con flexbox*/
+.seccion{
+  padding: 2rem 1rem;
+}
+.seccion__titulo::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 2px;
+  background-color: rgb(68, 67, 67);
 }
 /* aqui estara el contenedor de los productos, que centrara su contenido */
 .container_productos{
-  text-align: center;
+  display: flex;  /*Flex para alinear las tarjetas*/
+  flex-wrap: wrap;  /* Permite que las tarjetas bajen a siguiente línea*/
+  justify-content: center;  /*Centramos horizontalmente */
+  gap: 2rem;  /* Espacio entre tarjetas */
+  padding: 1rem;
 }
 /* aqui estara el bloque de productos el cual tomamos como inline block para que por la pantalla de defecto, se agrupen 3 tarjetas en una linea, tambien le damos un borde y un margin superior y inferior */
 .target{
-  display: inline-block;
+  display: flex;   /*flex para la estructura interna*/
+  flex-direction: column;  /* Apilamos los elementos en columna */
   width: 330px;
   border: rgb(189, 170, 148) 1px solid;
   border-radius: 20px;
-  margin-bottom: 20px;
-  margin-left: 5px;
-  padding: 10px;
+  padding: 1rem;
+  background-color: rgb(241, 241, 239);
 }
 /*este es un elemento que se recicla en cada seccion como titulo el cual como diferenciador lo hace su borde abajo,   que este centrado y que su ancho sea igual al de su borde, tambien lo ponemos en mayuscula*/
 .seccion__titulo{
   font-size: 2rem;
   border-bottom: 1px solid rgb(68, 67, 67);
-  width: 50%;
+  width: 100%;
   margin: 40px auto;
   text-align: center;
-  color: rgb(88, 88, 88);
+  color: rgb(36, 33, 33);
   text-transform: uppercase;
 }
 /* este es la imagen dentro de la tarjeta, a esta le damos un tamaño mas pequieño que la tarjeta y le damos un borde redondeado */
@@ -126,13 +175,16 @@ position: relative;
 .target__nombre{
   font-size: 1.3rem;
   font-weight: bold;
-  margin-top: 10px;
+  margin-top: 1rem;
+  text-align: center;
 }
 /* este es el precio dentro de la tarjeta, que le damos un tamaño de fuente y un color, ademas de un margen superior para que este separado del nombre */
 .target__precio{
   font-size: 1.1rem;
   color: rgb(119, 78, 32);
   margin-top:5px;
+  text-align: center;
+  font-weight: bold;
 }
 /* este es el texto dentro de la tarjeta, que le damos un tamaño de fuente y un color, ademas de un margen superior para que este separado del precio, le damos un borde y un espacio interno */
 .target__boton{
@@ -143,7 +195,8 @@ position: relative;
   padding: 10px;
   font-size: 1rem;
   font-weight: bold;
-  margin-top: 10px;
+  margin-top: auto;
+  cursor: pointer;
 }
 /* este es un modificador del boton de la tarjeta, que cambia su color de fondo al pasar el mouse por encima */
 .target__boton--focus:focus{
@@ -152,51 +205,65 @@ position: relative;
 }
 /* este es el bloque de nosotros, que contiene la historia de la empresa, le damos un padding para que tenga espacio interno */
 .nosotros{
-  padding: 10px;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 /* este es el texto dentro de la seccion de nosotros, que le damos un tamaño de fuente y un margen para que este centrado, ademas de un espacio entre lineas, tambien lo centramos*/
 .nosotros__texto{
   font-size: 16px;
-  margin: 20px auto;
   line-height: 1.5;
   text-align: center;
+  max-width: 800px;
+  margin-top: 1rem;
 }
 /* este es el texto dentro de la seccion de contacto, que le damos un tamaño de fuente y un margen para que este centrado, ademas de un espacio entre lineas, tambien lo centramos*/
 .contactenos__texto{
-  font-size: 14px;
+  font-size: 15px;
   margin: 20px auto;
   line-height: 1.5;
   width: 80%;
+  text-align: center;
 }
 /* este es el formulario de contacto, que le damos un ancho del 25% y un margen para que este centrado */
 .contactenos__formulario{
-  width: 25%;
+  max-width: 400px;
   margin: 0 auto;
+  display: flex;  /*flex para acomodar inputs verticalmente*/
+  flex-direction: column;  /*apilamos los elementos en columna*/
+  align-items: center;  /*centramos los elementos horizontalmente*/
+  gap: 1rem;
 }
 /* estos son los elementos del formulario los cuales les damos un margen global de 10px*/
 .formulario_item{
-  margin: 10px;
+  width: 100%;
+  display: flex;  /*flex para la estructura interna*/
+  flex-direction: column;  /* Apilamos los elementos en columna */
+}
+.formulario__label{
+  margin-bottom: 0.5 rem;
+  font-weight: bold;
+  color: rgb(88, 88, 88);
 }
 /*estas son las entradas del formulario las cuales le damos un espacio interno y los ponemos en bloque para que quede mas estetico, tambien los redondeamos */
 .formulario__input{
   border: 1px solid lightgray;
   padding: 10px;
   border-radius: 10px;
-  display: block;
-  width: 300px;
-  margin-top: 10px;
+  font-size: 14px;
 }
 /* este es el boton de enviar del formulario el cual primeramente tiene un espacio interno y luego lo ponemos en negrilla, le damos unos margenes arriba y abajo, le cambiamos el color de fondo, su color de letra y agregfamos un borde y lo redondeamos */
 .formulario__boton {
-  padding:5px;
+  padding:8px;
   font-weight: bold;
-  margin-left: 100px;
-  margin-bottom: 20px;
   background-color: wheat;
   color: white;
   border: rgb(218, 202, 172) 1px solid;
   border-radius: 10px;
   font-size: 18px;
+  cursor: pointer;  /* Cambiamos el cursor al pasar sobre el boton */
+  width: auto;
 }
 /* este es un modificador del boton de enviar del formulario, que cambia su altura para que este se vea mejor */
 .formulario__input--distinto{
@@ -210,30 +277,42 @@ position: relative;
 /* este es el bloque del footer, que contiene la informacion de la empresa, le damos un padding para que tenga espacio interno , un color de fondo negro y le ponemos una posicion relativa para que contenga a los absolutos.*/
 .footer{
   background-color: black;
+  color: white;
   padding: 20px;
-  position: relative;
-  width: 100% ;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 /* este es el elemento que contiene la informacion de la empresa y lo alineamos a la izquierda */
 .footer__informacion{
-  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 /* este es el logo de la empresa, que tiene un tamaño fijo y esta en linea y bloque al mismo tiempo */
 .footer__logo{
   width: 150px;
   height: 35px;
-  display: inline-block;
+}
+.footer__contacto{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 /* este es el texto dentro del footer, que le damos un margen y un color blanco */
 .footer__texto{
-  margin: 5px 0;
+  font-size: 14px;
   color: white;
 }
 /* este es el contenedor de los iconos de redes sociales, que los posicionamos en la esquina superior derecha con su absolute*/
 .footer__redes{
-  position: absolute;
-  right: 20px;
-  top: 40px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  gap: 1rem;  /* Espacio entre iconos */
 }
 /* estos son los elementos dentro del contenedor de redes sociales, que les damos un tamaño de fuente y un color blanco */
 .footer__redes-item{
@@ -248,11 +327,87 @@ position: relative;
 
 /* este es el elemento que contiene la informacion de derechos reservados y los enlaces legales, que lo centramos y le damos un color blanco */
 .footer__bottom{
-  text-align: center;
-  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding-top: 1rem;
 }
 /* este elemento contiene los links legales */
 .footer__bottom-legal{
   font-size: 14px;
   color: darkred;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .navegacion{
+    flex-direction: row;  /* Cambiamos a columna en pantallas pequeñas */
+    gap: 0.5rem;  /* Reducimos el espacio entre elementos */
+  }
+  .navegacion__item{
+    padding: 0.5rem;  /* Reducimos el padding */
+  }
+  .container-box{
+    margin-top: 120px; /* Aumentamos el espacio para el header fijo */
+    padding: 0 1rem; /* Añadimos padding lateral */
+  }
+  .target{
+    width: 100%;  /* Tarjetas ocupan todo el ancho en pantallas pequeñas */
+  }
+  .presentacion{
+  height: 400px;
+  } 
+  .presentacion__titulo{
+    font-size: 2rem;  /* Reducimos el tamaño del título */
+  }
+  .presentacion__info{
+  padding: 1rem;
+  }
+  .container_productos{
+    gap: 1rem;  /* Reducimos el espacio entre tarjetas */
+  }
+  .target{
+    width: 280px;   /* Establecemos un ancho fijo para las tarjetas */
+  }
+  .target__img{
+    width: 250px;
+  }
+  .contactenos__formulario{
+    max-width: 300px;  /* Reducimos el ancho del formulario */
+  }
+  .footer__informacion{
+    flex-direction: column;  /* Cambiamos a columna en pantallas pequeñas */
+    align-items: center;  /* Centramos los elementos */
+    text-align: center;  /* Centramos el texto */
+  }
+  .footer__bottom{
+    flex-direction: column;  /* Cambiamos a columna en pantallas pequeñas */
+  }
+}  
+
+
+@media (max-width: 480px) {
+  .container-box{
+    margin-top: 120px;
+  }
+  .seccion__titulo{
+    margin: 10px;
+  }
+  .presentacion{
+    height: 250px;  /* Reducimos la altura de la sección de presentación */
+  }
+  .presentacion__titulo{
+    font-size: 1.5rem;  /* Reducimos aún más el tamaño del título */
+  }
+  .target{
+    width: 250px;  /* Tarjetas ocupan todo el ancho en pantallas muy pequeñas */
+  }
+  .target__img{
+    width: 215px;
+  }
+  .formulario__input{
+    width: 100%;
+  }
 }
