@@ -11,9 +11,7 @@
 body{
   font-family: 'Domine', serif;
   background-color: #f0f0f0;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh; /* Asegura que ocupe toda la altura de la pantalla */
+
 }
 /*aqui damos estilos al header, que contiene la navegacion, en este caso pusimos la navegacion fija y su color es negro, tambien se le dio una capa mas adelante con el z index y se pego a la parte superior de la pagina*/
 header{
@@ -40,6 +38,7 @@ header{
   gap: 2rem; /* Espacio uniforme entre elementos */
   flex-wrap: wrap; /* Permite que se ajusten en pantallas pequeñas */
   padding-bottom: 10px;
+  font-size: 25px;
 }
 /* aqui le damos estilo a la imagen del logo en el footer, agregando un ancho y alto especifico y dandole un dispplay para que este sea el unico en linea tambien lo centramos con margenes*/
 .navegacion__img{
@@ -391,6 +390,9 @@ justify-content: center;
 @media (max-width: 480px) {
   .container-box{
     margin-top: 120px;
+  }
+  .navegacion{
+    font-size: 20px;
   }
   .seccion__titulo{
     margin: 10px;
