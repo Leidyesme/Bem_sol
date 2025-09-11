@@ -31,6 +31,7 @@
   --formulario-boton-active: aliceblue;
   --boton-enviar: darkred;
   --border-footer: 1px solid #ffffff33;
+  --color-boton: #976913;
 }
 /*aqui referenciamos la fuente de Google Fonts y le damos un color de fondo a la pagina*/
 body{
